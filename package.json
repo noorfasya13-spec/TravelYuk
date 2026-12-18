@@ -1,0 +1,36 @@
+{
+  "name": "travel-yuk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Travel Yuk — sistem pemesanan tiket bus antarkota dan pengiriman paket (React + Express + MySQL)",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch --env-file-if-exists=.env server/dev.js",
+    "dev:web": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node --env-file-if-exists=.env server/dev.js",
+    "db:setup": "node --env-file-if-exists=.env scripts/db-setup.js",
+    "db:seed": "node --env-file-if-exists=.env scripts/db-setup.js --seed-only",
+    "smoke": "node --env-file-if-exists=.env scripts/smoke-test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.5",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "vite": "^6.0.3"
+  }
+}
